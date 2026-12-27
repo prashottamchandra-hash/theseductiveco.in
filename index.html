@@ -118,6 +118,11 @@
   .shop-hero { min-height: 0; padding: 60vw 16px 32px; background-size: cover, 100% auto; background-position: center, center top; }
   .shop-hero::before { display: none; }
 }
+    .menu-btn { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; }
+@media (max-width:768px) {
+  .menu-btn { display:block; }
+  .nav-links.open { display:flex; flex-direction:column; position:absolute; top:64px; left:0; right:0; padding:20px; background:#faf7f4; }
+}
   </style>
 </head>
 <body>
@@ -126,6 +131,7 @@
   <a class="nav-logo" href="index.html">
     <img src="images/products/logo.png" alt="The Seductive Co" style="height:40px;object-fit:contain;">
   </a>
+  <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="shop.html" class="active">Shop</a></li>
@@ -398,7 +404,7 @@ function submitNotify() {
     const email = document.getElementById('notifyEmail').value;
     const phone = document.getElementById('notifyPhone').value;
     const product = document.getElementById('modalProductName').textContent;
-    if (!email) { alert('info.theseductiveco@gmail.com.'); return; }
+    if (!email) { alert('Please enter your email.'); return; }
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwq2SXPsqNnS_sryjC4lTZ9_NggN3zXfYQdBPc-_NJsyU-mjexQ4thHDOowEUAi5KOTGQ';
     const form = document.createElement('form');
     form.method = 'POST';
@@ -439,7 +445,7 @@ function submitNotify() {
       <p style="font-size:0.72rem;color:var(--text-mid);line-height:2;margin-bottom:16px;"><strong>Information We Collect:</strong> We collect your name, email address, phone number, and browsing data when you interact with our website or sign up for notifications.</p>
       <p style="font-size:0.72rem;color:var(--text-mid);line-height:2;margin-bottom:16px;"><strong>How We Use It:</strong> Your information is used to send launch notifications, respond to inquiries, and improve your shopping experience. We never sell your data to third parties.</p>
       <p style="font-size:0.72rem;color:var(--text-mid);line-height:2;margin-bottom:16px;"><strong>Cookies:</strong> We use Google Analytics cookies to understand how visitors use our site. You may disable cookies in your browser settings at any time.</p>
-      <p style="font-size:0.72rem;color:var(--text-mid);line-height:2;"><strong>Contact:</strong> For any privacy concerns, reach us at theseductiveco@gmail.com or via WhatsApp.</p>
+      <p style="font-size:0.72rem;color:var(--text-mid);line-height:2;"><strong>Contact:</strong> For any privacy concerns, reach us at info.theseductiveco@gmail.com or via WhatsApp.</p>
     </div>
     <div id="policy-terms" class="policy-content" style="display:none;">
       <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:20px;color:var(--black);">Terms &amp; Conditions</h3>
